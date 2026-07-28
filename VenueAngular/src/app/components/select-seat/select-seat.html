@@ -19,30 +19,27 @@
 
     @if (layout(); as currentLayout) {
       <div class="layout-summary">
-        <span>File: {{ currentLayout.rowField }}</span>
-        <span>Posti per fila: {{ currentLayout.number }}</span>
+        @if (currentLayout.samePrice) {
+          <span>Prezzo unico: € {{ currentLayout.globalPrice }}</span>
+        } @else {
+          <span>Configurazione a fasce di prezzo</span>
+        }
       </div>
     }
 
     <div class="screen" aria-hidden="true">PALCO</div>
 
-    <div class="price-legend">
-      <div class="price-item price-1">
-        <span class="color-box"></span>
-        <span class="label">Fascia 1</span>
-        <span class="price">€ {{ layout()?.price1 }}</span>
+    @if (layout() && !layout()?.samePrice) {
+      <div class="price-legend">
+        @for (tier of layout()?.priceTiers; track tier.id; let i = $index) {
+          <div [class]="'price-item price-' + (i + 1)">
+            <span class="color-box"></span>
+            <span class="label">Fascia {{ i + 1 }}</span>
+            <span class="price">€ {{ tier.price }}</span>
+          </div>
+        }
       </div>
-      <div class="price-item price-2">
-        <span class="color-box"></span>
-        <span class="label">Fascia 2</span>
-        <span class="price">€ {{ layout()?.price2 }}</span>
-      </div>
-      <div class="price-item price-3">
-        <span class="color-box"></span>
-        <span class="label">Fascia 3</span>
-        <span class="price">€ {{ layout()?.price3 ?? 'N/A' }}</span>
-      </div>
-    </div>
+    }
 
     <div class="seating-area">
       @for (row of seatsGrid(); track $index) {

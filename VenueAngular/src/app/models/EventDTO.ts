@@ -21,27 +21,61 @@ export interface EventDTOResponse {
   contacts?: string;
 }
 
-export interface EventLayoutDTO {
-  id?: number;
-  conformation: string;
-  rowField: number;
-  number: number;
-  price1: number;
-  price2: number;
-  price3: number;
-  eventId: number; 
+export interface LayoutRowDTORequest {
+  seats?: number;
 }
 
+export interface PriceTierDTORequest {
+  price?: number;
+  rows?: LayoutRowDTORequest[];
+}
+
+export interface EventLayoutDTORequest {
+  conformation?: string;
+  samePrice?: boolean;
+  globalPrice?: number;
+  priceTiers?: PriceTierDTORequest[];
+}
+
+export interface LayoutRowDTOResponse {
+  id?: number;
+  rowIndex?: number;
+  seats?: number;
+}
+
+export interface PriceTierDTOResponse {
+  id?: number;
+  tierIndex?: number;
+  price?: number;
+  layoutRows?: LayoutRowDTOResponse[];
+}
+
+export interface EventLayoutDTOResponse {
+  id?: number;
+  conformation?: string;
+  samePrice?: boolean;
+  globalPrice?: number;
+  priceTiers?: PriceTierDTOResponse[];
+}
+
+export type EventLayoutDTO = EventLayoutDTOResponse;
+
 export interface TicketDTORequest {
-    rowField: number;
-    columnField: number;
-    layoutId: number;
+  rowField: number;
+  columnField: number;
+  price?: number;
+  eventId?: number;
+  userId?: number;
+  layoutId?: number;
 }
 
 export interface TicketDTOResponse {
-    id: number;
-    rowField: number;
-    columnField: number;
-    layoutId: number;
-    available: boolean;
+  id: number;
+  rowField: number;
+  columnField: number;
+  price?: number;
+  eventId?: number;
+  userId?: number;
+  layoutId?: number;
+  available?: boolean;
 }

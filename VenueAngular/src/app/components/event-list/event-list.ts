@@ -6,7 +6,6 @@ import { EventService } from '../../services/event.service';
 import { EventDTOResponse } from '../../models/EventDTO';
 import { inject } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
-import { AddButtonComponent } from '../add-button/add-button';
 
 @Component({
   selector: 'app-event-list',
@@ -22,7 +21,13 @@ export class EventListComponent implements OnInit {
   itemsPerPage: number = 5;
 
   get visibleEvents(): EventDTOResponse[] {
-    return this.events.filter(event => event.active || this.isLoggedIn());
+    const filtered = this.events.filter(event => event.active || this.isLoggedIn());
+    const now = new Date().getTime();
+    return [...filtered].sort((a, b) => {
+      const timeA = new Date(a.date).getTime();
+      const timeB = new Date(b.date).getTime();
+      return Math.abs(timeA - now) - Math.abs(timeB - now);
+    });
   }
 
   get totalPages(): number {

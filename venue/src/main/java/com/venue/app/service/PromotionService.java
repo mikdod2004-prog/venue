@@ -4,6 +4,7 @@ import com.venue.app.model.dto.PromotionDTORequest;
 import com.venue.app.model.dto.PromotionDTOResponse;
 import com.venue.app.model.entity.EventLayout;
 import com.venue.app.model.entity.MenuItems;
+import com.venue.app.model.entity.PriceTier;
 import com.venue.app.model.entity.Promotion;
 import com.venue.app.model.entity.PromotionItems;
 import com.venue.app.repository.EventLayoutRepository;
@@ -62,12 +63,10 @@ public class PromotionService {
             Promotion promotion = promoOpt.get();
             MenuItems item = itemOpt.get();
 
-            
             PromotionItems promoItem = new PromotionItems();
             promoItem.setPromotion(promotion);
             promoItem.setMenuItem(item);
             promotionItemsRepository.save(promoItem);
-
 
             return true;
         }
@@ -91,16 +90,18 @@ public class PromotionService {
 
             BigDecimal discount = promotion.getPromotionPrice();
 
-            if (layout.getPrice1() != null) {
-                layout.setPrice1(layout.getPrice1().subtract(discount));
-            }
-
-            if (layout.getPrice2() != null) {
-                layout.setPrice2(layout.getPrice2().subtract(discount));
-            }
-
-            if (layout.getPrice3() != null) {
-                layout.setPrice3(layout.getPrice3().subtract(discount));
+            if (Boolean.TRUE.equals(layout.getSamePrice())) {
+                if (layout.getGlobalPrice() != null) {
+                    layout.setGlobalPrice(layout.getGlobalPrice().subtract(discount));
+                }
+            } else {
+                if (layout.getPriceTiers() != null) {
+                    for (PriceTier tier : layout.getPriceTiers()) {
+                        if (tier.getPrice() != null) {
+                            tier.setPrice(tier.getPrice().subtract(discount));
+                        }
+                    }
+                }
             }
 
             eventLayoutRepository.save(layout);
@@ -110,6 +111,7 @@ public class PromotionService {
 
         return false;
     }
+
     @Transactional
     public boolean deletePromotionByMenuItemId(Long menuItemId) {
         List<PromotionItems> promoItems = promotionItemsRepository.findByMenuItemId(menuItemId);

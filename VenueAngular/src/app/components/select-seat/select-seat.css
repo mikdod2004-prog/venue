@@ -10,9 +10,10 @@
   background-color: #e74c3c;
 }
 .cinema-container {
-  max-width: 960px;
+  max-width: 100%;
   margin: 0 auto;
   padding: 24px 16px 40px;
+  overflow-x: auto;
 }
 
 .message,
@@ -51,7 +52,7 @@
 
 .screen {
   margin: 24px auto 32px;
-  max-width: 420px;
+  max-width: 100%;
   padding: 10px 16px;
   border-radius: 0 0 18px 18px;
   background: linear-gradient(90deg, #d9d9d9, #f4f4f4, #d9d9d9);
@@ -108,40 +109,48 @@
 }
 
 .seating-area {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
   margin: 0 auto 16px;
-  max-width: 420px;
+  width: 100%;
+  align-items: center;
 }
 
 .seat-row {
-  display: grid;
-  grid-template-columns: 90px 1fr;
+  display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
+  justify-content: center;
 }
 
 .row-label {
   font-weight: 600;
+  min-width: 70px;
+  text-align: right;
+  flex-shrink: 0;
 }
 
 .seats-wrapper {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 10px;
-  justify-content: center;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-start;
+  max-width: 100%;
 }
 
 .seat-square {
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   border: 1px solid #cfcfcf;
-  border-radius: 10px;
+  border-radius: 8px;
   background: #ffffff;
   cursor: pointer;
   font-weight: 600;
+  font-size: 0.85em;
   transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
 }
 
 .seat-square:hover:not(:disabled) {
@@ -206,6 +215,10 @@
   color: #0c4a6e;
 }
 
+.actions {
+  text-align: center;
+}
+
 .confirm-btn {
   min-width: 200px;
   padding: 12px 18px;
@@ -223,168 +236,34 @@
 
 @media (max-width: 768px) {
   .cinema-container {
-    max-width: 100%;
-    padding: 16px 12px 30px;
+    padding: 16px 8px 30px;
   }
 
   .screen {
-    max-width: 100%;
-    padding: 8px 12px;
     font-size: 0.9em;
-  }
-
-  .price-legend {
-    gap: 10px;
-  }
-
-  .price-item {
-    padding: 6px 10px;
-    font-size: 0.9em;
-  }
-
-  .color-box {
-    width: 14px;
-    height: 14px;
-  }
-
-  .seating-area {
-    max-width: 100%;
-  }
-
-  .seat-row {
-    grid-template-columns: 80px 1fr;
-    gap: 10px;
-  }
-
-  .row-label {
-    font-size: 0.95em;
   }
 
   .seat-square {
-    width: 38px;
-    height: 38px;
+    width: 32px;
+    height: 32px;
+    font-size: 0.75em;
+  }
+
+  .row-label {
+    min-width: 50px;
     font-size: 0.85em;
-  }
-
-  .selected-info {
-    padding: 10px;
-  }
-
-  .selected-info p {
-    font-size: 0.95em;
-  }
-
-  .confirm-btn {
-    min-width: 150px;
-    padding: 10px 16px;
-    font-size: 14px;
   }
 }
 
 @media (max-width: 480px) {
-  .cinema-container {
-    max-width: 100%;
-    padding: 12px 8px 20px;
-  }
-
-  .message {
-    padding: 10px 12px;
-    font-size: 0.9em;
-  }
-
-  .event-summary {
-    margin-bottom: 12px;
-  }
-
-  .event-summary h2 {
-    font-size: 1.2em;
-    margin-bottom: 6px;
-  }
-
-  .event-summary p {
-    font-size: 0.85em;
-  }
-
-  .layout-summary {
-    font-size: 0.85em;
-    gap: 10px;
-  }
-
-  .screen {
-    max-width: 100%;
-    padding: 6px 10px;
-    font-size: 0.8em;
-    margin: 15px auto 20px;
-  }
-
-  .price-legend {
-    gap: 8px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-  }
-
-  .price-item {
-    padding: 5px 8px;
-    font-size: 0.8em;
-  }
-
-  .color-box {
-    width: 12px;
-    height: 12px;
-  }
-
-  .price-item .label {
-    font-size: 0.8em;
-  }
-
-  .price-item .price {
-    font-size: 0.75em;
-  }
-
-  .seating-area {
-    max-width: 100%;
-    gap: 8px;
-    margin: 0 auto 12px;
-  }
-
-  .seat-row {
-    grid-template-columns: 70px 1fr;
-    gap: 8px;
+  .seat-square {
+    width: 28px;
+    height: 28px;
+    font-size: 0.7em;
   }
 
   .row-label {
-    font-size: 0.85em;
-    padding: 0 5px;
-  }
-
-  .seats-wrapper {
-    gap: 6px;
-  }
-
-  .seat-square {
-    width: 35px;
-    height: 35px;
-    font-size: 0.75em;
-    border-radius: 6px;
-  }
-
-  .selected-info {
-    margin-bottom: 12px;
-    padding: 8px;
-    min-height: 20px;
-  }
-
-  .selected-info p {
-    font-size: 0.85em;
-  }
-
-  .actions {
-    margin-bottom: 12px;
-  }
-
-  .confirm-btn {
-    min-width: 100%;
-    padding: 10px 12px;
-    font-size: 13px;
+    min-width: 40px;
+    font-size: 0.8em;
   }
 }

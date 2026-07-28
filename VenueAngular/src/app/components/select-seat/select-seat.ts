@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { forkJoin, of } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
-import { EventDTOResponse, EventLayoutDTO, TicketDTORequest, TicketDTOResponse } from '../../models/EventDTO';
+import { EventDTOResponse, EventLayoutDTOResponse, TicketDTORequest, TicketDTOResponse } from '../../models/EventDTO';
 import { AuthService } from '../../services/auth.service';
 import { EventLayoutService } from '../../services/event-layout.service';
 import { EventService } from '../../services/event.service';
@@ -24,7 +24,7 @@ export interface Seat {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './select-seat.html',
-  styleUrl: './select-seat.css',
+  styleUrls: ['./select-seat.css']    ,
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SelectSeat implements OnInit {
@@ -39,7 +39,7 @@ export class SelectSeat implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);
 
   readonly event = signal<EventDTOResponse | null>(null);
-  readonly layout = signal<EventLayoutDTO | null>(null);
+  readonly layout = signal<EventLayoutDTOResponse | null>(null);
   readonly seatsGrid = signal<Seat[][]>([]);
   readonly selectedSeat = signal<Seat | null>(null);
   readonly isLoading = signal(true);
@@ -145,9 +145,14 @@ export class SelectSeat implements OnInit {
     const layout = this.layout();
     if (!layout || !seat.price) return '';
     
-    if (seat.price === layout.price1) return 'price-1';
-    if (seat.price === layout.price2) return 'price-2';
-    if (seat.price === layout.price3) return 'price-3';
+    if (layout.samePrice) return '';
+
+    if (layout.priceTiers) {
+      const tierIndex = layout.priceTiers.findIndex(t => Number(t.price) === Number(seat.price));
+      if (tierIndex !== -1) {
+        return 'price-' + (tierIndex + 1);
+      }
+    }
     
     return '';
   }
@@ -182,38 +187,48 @@ export class SelectSeat implements OnInit {
       }
     });
   }
-    private seatKey(row: number, column: number): string {
+
+  private seatKey(row: number, column: number): string {
     return `${row}-${column}`;
   }
 
-  private buildSeatsGrid(layout: EventLayoutDTO, soldTickets: TicketDTOResponse[]): Seat[][] {
+  private buildSeatsGrid(layout: EventLayoutDTOResponse, soldTickets: TicketDTOResponse[]): Seat[][] {
     const occupiedSeats = new Set(
-      soldTickets.map((ticket) => this.seatKey(ticket.rowField, ticket.columnField))
+      soldTickets.map((ticket) => this.seatKey(Number(ticket.rowField), Number(ticket.columnField)))
     );
 
-    return Array.from({ length: Number(layout.rowField) }, (_, rowIndex) => {
-      const row = rowIndex + 1;
+    let rowsList: { rowIndex: number; seats: number; price: number }[] = [];
 
-      return Array.from({ length: Number(layout.number) }, (_, seatIndex) => {
+    if (layout.samePrice) {
+      const globalPrice = layout.globalPrice ?? 0;
+      rowsList = [
+        { rowIndex: 1, seats: 10, price: Number(globalPrice) }
+      ];
+    } else if (layout.priceTiers) {
+      let currentRowNumber = 1;
+      for (const tier of layout.priceTiers) {
+        const tierPrice = tier.price ?? 0;
+        if (tier.layoutRows) {
+          for (const rowObj of tier.layoutRows) {
+            rowsList.push({
+              rowIndex: currentRowNumber++,
+              seats: rowObj.seats ?? 0,
+              price: Number(tierPrice)
+            });
+          }
+        }
+      }
+    }
+
+    return rowsList.map((rInfo) => {
+      const row = rInfo.rowIndex;
+      return Array.from({ length: rInfo.seats }, (_, seatIndex) => {
         const column = seatIndex + 1;
         const status = occupiedSeats.has(this.seatKey(row, column)) ? 'occupied' : 'available';
-        const price = this.calculateSeatPrice(row, Number(layout.rowField), layout);
+        const price = rInfo.price;
 
         return { row, column, status, price };
       });
     });
-  }
-
-  private calculateSeatPrice(row: number, totalRows: number, layout: EventLayoutDTO): number {
-    const size1 = Math.floor(totalRows / 3);
-    const size2 = Math.floor((totalRows - size1) / 2);
-    
-    if (row <= size1) {
-      return layout.price1 ?? 0;
-    } else if (row <= size1 + size2) {
-      return layout.price2 ?? 0;
-    } else {
-      return layout.price3 ?? 0;
-    }
   }
 }

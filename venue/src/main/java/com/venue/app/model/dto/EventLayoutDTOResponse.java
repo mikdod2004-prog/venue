@@ -1,29 +1,14 @@
 package com.venue.app.model.dto;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public class EventLayoutDTOResponse {
-
     private Long id;
     private String conformation;
-    private Integer rowField;
-    private Integer number;
-    private BigDecimal price1;
-    private BigDecimal price2;
-    private BigDecimal price3;
-
-    public EventLayoutDTOResponse() {
-    }
-
-    public EventLayoutDTOResponse(Long id, String conformation, Integer rowField, Integer number, BigDecimal price1, BigDecimal price2, BigDecimal price3, Long eventId) {
-        this.id = id;
-        this.conformation = conformation;
-        this.rowField = rowField;
-        this.number = number;
-        this.price1 = price1;
-        this.price2 = price2;
-        this.price3 = price3;
-    }
+    private Boolean samePrice;
+    private BigDecimal globalPrice;
+    private List<PriceTierDTOResponse> priceTiers;
 
     public Long getId() {
         return id;
@@ -41,44 +26,27 @@ public class EventLayoutDTOResponse {
         this.conformation = conformation;
     }
 
-    public Integer getRowField() {
-        return rowField;
+    public Boolean getSamePrice() {
+        return samePrice;
     }
 
-    public void setRowField(Integer rowField) {
-        this.rowField = rowField;
+    public void setSamePrice(Boolean samePrice) {
+        this.samePrice = samePrice;
     }
 
-    public Integer getNumber() {
-        return number;
+    public BigDecimal getGlobalPrice() {
+        return globalPrice;
     }
 
-    public void setNumber(Integer number) {
-        this.number = number;
+    public void setGlobalPrice(BigDecimal globalPrice) {
+        this.globalPrice = globalPrice;
     }
 
-    public BigDecimal getPrice1() {
-        return price1;
+    public List<PriceTierDTOResponse> getPriceTiers() {
+        return priceTiers;
     }
 
-    public void setPrice1(BigDecimal price1) {
-        this.price1 = price1;
+    public void setPriceTiers(List<PriceTierDTOResponse> priceTiers) {
+        this.priceTiers = priceTiers;
     }
-
-    public BigDecimal getPrice2() {
-        return price2;
-    }
-
-    public void setPrice2(BigDecimal price2) {
-        this.price2 = price2;
-    }
-
-    public BigDecimal getPrice3() {
-        return price3;
-    }
-
-    public void setPrice3(BigDecimal price3) {
-        this.price3 = price3;
-    }
-
 }
