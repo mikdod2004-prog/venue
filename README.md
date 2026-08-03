@@ -19,20 +19,6 @@ Prerequisiti
 • Maven 3.9+
 • Docker (opzionale)
 
-Struttura del Progetto
-// MODIFICA: creata struttura unificata backend e frontend
-venue-project/
-├── backend/
-│ ├── src/main/java/com/venue/app/
-│ ├── src/main/resources/
-│ ├── .env.example
-│ ├── Dockerfile & docker-compose.yml
-│ └── pom.xml
-└── frontend/
-├── src/
-├── proxy.conf.json
-└── package.json
-
 Quick Start - Sviluppo Locale
 
 Clonare il repository
@@ -42,7 +28,6 @@ cd venue-project
 Setup del Backend (Spring Boot)
 Configura le variabili d'ambiente:
 
-MODIFICA: comandi per setup e configurazione ambiente backend
 cd backend
 cp .env.example .env
 
@@ -50,7 +35,6 @@ Edita il file .env con i tuoi dati reali
 NON committare mai il file .env
 Esempio di file .env:
 
-MODIFICA: configurazione variabili ambiente database e JWT
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=venue_db
@@ -92,7 +76,6 @@ Note di Sviluppo
 
 Utilizzo con Docker (Backend)
 
-MODIFICA: comandi per build e avvio container Docker
 docker build -t venue:latest .
 cp .env.example .env
 docker-compose -f docker-compose.example.yml up -d
