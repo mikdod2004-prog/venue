@@ -1,27 +1,4 @@
 
-Conversazione con Gemini
-ti do 2 readme, uno per java e postgres e uno per angular, me li unisci?
-
-Ok.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ▶️ Avvio
 
 Development Server
